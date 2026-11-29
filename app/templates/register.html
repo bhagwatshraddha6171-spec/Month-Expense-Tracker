@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-3">Create account</h3>
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input name="username" class="form-control" maxlength="50" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password (min 6 characters)</label>
+            <input name="password" type="password" class="form-control" minlength="6" required>
+          </div>
+          <button class="btn btn-success w-100">Register</button>
+        </form>
+        <p class="mt-3 mb-0">Already registered? <a href="{{ url_for('auth.login') }}">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
